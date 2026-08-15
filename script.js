@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function () {
         canvas: canvas,
         width: size,
         height: size,
-        skin: `https://mc-heads.net/skin/${MC_USERNAME}`
+        skin: `https://minotar.net/skin/${MC_USERNAME}`
       });
 
       viewer.autoRotate = true;
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
         viewer.animation.speed = 0.6;
       }
 
-      viewer.loadSkin(`https://mc-heads.net/skin/${MC_USERNAME}`)
+      viewer.loadSkin(`https://minotar.net/skin/${MC_USERNAME}`)
         .then(() => { if (loading) loading.style.display = 'none'; })
         .catch(() => { if (loading) loading.textContent = 'Failed to load skin'; });
 
