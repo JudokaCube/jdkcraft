@@ -6,42 +6,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ── 3D Tilt Effect for Tiles ── */
-  const tiles = document.querySelectorAll('.tile');
-  const MAX_TILT = 4; // degrees
-
-  tiles.forEach((tile) => {
-    let rect = null;
-    let pending = null;
-
-    tile.addEventListener('mouseenter', () => {
-      rect = tile.getBoundingClientRect();
-      tile.classList.remove('tile-resetting');
-    });
-
-    tile.addEventListener('mousemove', (e) => {
-      if (!rect) rect = tile.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      if (pending) return;
-      pending = requestAnimationFrame(() => {
-        pending = null;
-        const px = (x / rect.width) - 0.5;
-        const py = (y / rect.height) - 0.5;
-        const rotateY = (px * MAX_TILT * 2).toFixed(2);
-        const rotateX = (py * -MAX_TILT * 2).toFixed(2);
-        tile.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-      });
-    });
-
-    tile.addEventListener('mouseleave', () => {
-      rect = null;
-      tile.classList.add('tile-resetting');
-      tile.style.transform = '';
-    });
-  });
-
   /* ── Theme Toggle (Dark / Light) ── */
   const root = document.documentElement;
   const toggle = document.getElementById('themeToggle');
@@ -51,10 +15,10 @@ document.addEventListener('DOMContentLoaded', function () {
       const isLight = root.getAttribute('data-theme') === 'light';
       if (isLight) {
         root.removeAttribute('data-theme');
-        localStorage.setItem('jdkcraft-theme', 'dark');
+        try { localStorage.setItem('jdkcraft-theme', 'dark'); } catch (_) {}
       } else {
         root.setAttribute('data-theme', 'light');
-        localStorage.setItem('jdkcraft-theme', 'light');
+        try { localStorage.setItem('jdkcraft-theme', 'light'); } catch (_) {}
       }
     });
   }
@@ -106,8 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const viewer = new skinview3d.SkinViewer({
         canvas: canvas,
         width: size,
-        height: size,
-        skin: `https://minotar.net/skin/${MC_USERNAME}`
+        height: size
       });
 
       viewer.autoRotate = true;
