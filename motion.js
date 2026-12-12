@@ -40,12 +40,29 @@
  toggle?.addEventListener('click', () => {
   clearTimeout(themeTimer);
   root.classList.add('theme-changing');
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  try { localStorage.setItem('jdkcube-theme', theme); } catch (_) {}
   themeTimer = setTimeout(() => root.classList.remove('theme-changing'), 450);
  }, true);
  document.addEventListener('visibilitychange', () => root.classList.toggle('page-hidden', document.hidden));
- // Existing dialog handlers retain focus management; animate only newly opened panels.
- document.querySelectorAll('#dragonsGrid,#commandsList').forEach(el => {
-  new MutationObserver(() => enter(el, 0, 200)).observe(el, {childList:true});
+ // Animate only visible result cards; never move the search controls or entire list.
+ document.querySelectorAll('#dragonsGrid,#commandsList').forEach(list => {
+  new MutationObserver(() => {
+   if (reduced.matches) return;
+   const bounds = list.getBoundingClientRect();
+   if (bounds.top > innerHeight || bounds.bottom < 0) return;
+   let index = 0;
+   for (const card of list.children) {
+    const rect = card.getBoundingClientRect();
+    if (rect.top > innerHeight || index >= 12) break;
+    if (rect.bottom < 0) continue;
+    active.get(card)?.cancel();
+    const animation = card.animate([{opacity:.35,translate:'0 5px'},{opacity:1,translate:'0 0'}], {duration:180,delay:index++ * 15,easing:'ease-out'});
+    active.set(card, animation); running.add(animation);
+    animation.finished.catch(() => {}).finally(() => running.delete(animation));
+   }
+  }).observe(list, {childList:true});
  });
  const dialogs = new MutationObserver(records => records.forEach(({target}) => {
   if (target.classList.contains('open')) enter(target.querySelector('.modal-box') || target);

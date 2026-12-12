@@ -6,23 +6,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
-  /* ── Theme Toggle (Dark / Light) ── */
-  const root = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      const isLight = root.getAttribute('data-theme') === 'light';
-      if (isLight) {
-        root.removeAttribute('data-theme');
-        try { localStorage.setItem('jdkcraft-theme', 'dark'); } catch (_) {}
-      } else {
-        root.setAttribute('data-theme', 'light');
-        try { localStorage.setItem('jdkcraft-theme', 'light'); } catch (_) {}
-      }
-    });
-  }
-
   /* ── Copy IP Button ── */
   const copyBtn = document.getElementById('copyIpBtn');
   const ipHint = document.getElementById('ipHint');

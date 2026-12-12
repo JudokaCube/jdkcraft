@@ -55,12 +55,12 @@ body { font-size:1rem; }
 .ui-icon { display:inline-block; flex-shrink:0; vertical-align:middle; }
 .project-dot { display:none; }
 .project-card { box-shadow:none; }
-.theme-toggle, .skye-back, .dragons-back { border:1px solid var(--border); border-radius:4px; box-shadow:none; background:var(--bg); backdrop-filter:none; }
-.theme-toggle { top:1rem; right:clamp(1rem,4vw,3rem); width:40px; height:40px; }
+.skye-back, .dragons-back { border:1px solid var(--border); border-radius:4px; box-shadow:none; background:var(--bg); backdrop-filter:none; }
+
 .skye-back { position:absolute; top:1rem; left:clamp(1rem,4vw,3rem); font-size:.8125rem; }
 .dragons-back { top:1rem; left:clamp(1rem,4vw,3rem); font-size:.8125rem; }
 .theme-icon, .skye-profile-chip, .tile-launch-avatar, .tile-launch-avatar img, .dc-avatar-img, .skye-profile-avatar-img { filter:none; }
-.theme-icon { line-height:1; }
+
 button, input, select { font:inherit; }
 button, a, input, select { touch-action:manipulation; }
 input, select { min-width:0; }
@@ -108,7 +108,6 @@ input, select { min-width:0; }
 .mc-skin-canvas-wrap { border:0; background:none; }
 @media(max-width:700px) { .jdkcraft-grid { grid-template-columns:1fr; grid-template-areas:"ip" "info" "skin" "discord"; } }
 
-.theme-toggle { color:var(--text); }
 
 .tile, .dragon-card, .docs-guide, .skye-legal-section { background-color:var(--bg-card-solid); backdrop-filter:none; -webkit-backdrop-filter:none; opacity:1; box-shadow:none; border:1px solid var(--border); }
 .tile:hover, .dragon-card:hover { box-shadow:none; border-color:var(--border-cyan); }
