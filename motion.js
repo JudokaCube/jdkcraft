@@ -9,7 +9,7 @@
   if (reduced.matches || !el.animate) return;
   active.get(el)?.cancel();
   el.classList.add('motion-reveal');
-  const animation = el.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}], {duration,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+  const animation = el.animate([{opacity:0,translate:'0 16px',scale:'.985'},{opacity:1,translate:'0 -1px',scale:'1',offset:.8},{opacity:1,translate:'0 0',scale:'1'}], {duration,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
   running.add(animation);
   active.set(el, animation);
   animation.finished.catch(() => {}).finally(() => running.delete(animation));
@@ -22,6 +22,9 @@
     if (!entry.isIntersecting) return;
     enter(entry.target, delay); delay = Math.min(delay + 55, 165);
     observer.unobserve(entry.target);
+    if (entry.target.matches('.link-card')) {
+      entry.target.querySelectorAll('.link-row').forEach((row, i) => enter(row, 90 + i * 45, 440));
+    }
    });
   }, {threshold:.08});
   candidates.forEach(el => observer.observe(el));

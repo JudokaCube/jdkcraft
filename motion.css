@@ -5,7 +5,7 @@
 }
 :is(button,.link-row,.tile-launch,.dragon-card,.dragon-tile,.project-card a) { transition:translate .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
- :is(.tile-launch,.dragon-card,.dragon-tile,.link-row):hover { translate:0 -3px; }
+ :is(.tile-launch,.dragon-card,.dragon-tile):hover { translate:0 -3px; }
  :is(.tile-launch,.link-row):hover .ui-icon { transform:rotate(-6deg); }
  .ui-icon { transition:transform .25s ease; }
 }
@@ -32,3 +32,20 @@ html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after { anim
  .motion-reveal { opacity:1 !important; translate:none !important; }
  :is(button,.link-row,.tile-launch,.dragon-card,.dragon-tile):active { translate:none; }
 }
+
+/* Identical utility controls across every site. */
+.theme-toggle { position:fixed; top:1rem; right:clamp(1rem,4vw,3rem); z-index:100; display:grid; place-items:center; width:42px; height:42px; padding:0; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); box-shadow:none; backdrop-filter:none; cursor:pointer; }
+.theme-toggle:hover { transform:none; border-color:var(--border-cyan); box-shadow:none; }
+.theme-toggle .theme-icon { position:absolute; display:grid; place-items:center; line-height:1; }
+.theme-toggle .theme-icon-moon { opacity:1; transform:rotate(0) scale(1); }
+.theme-toggle .theme-icon-sun { opacity:0; transform:rotate(-90deg) scale(.4); }
+:root[data-theme="light"] .theme-toggle .theme-icon-moon { opacity:0; transform:rotate(90deg) scale(.4); }
+:root[data-theme="light"] .theme-toggle .theme-icon-sun { opacity:1; transform:rotate(0) scale(1); }
+.theme-toggle .ui-icon { transform:none !important; }
+.theme-toggle::after { content:""; position:absolute; inset:-5px; border:1px solid var(--border-cyan); border-radius:12px; opacity:0; pointer-events:none; }
+@media(prefers-reduced-motion:no-preference) {
+ .theme-changing .theme-toggle::after { animation:theme-ring .45s ease-out; }
+ .link-row .link-icon { transition:scale .3s cubic-bezier(.22,1,.36,1); }
+ .link-row:hover .link-icon { scale:1.1; }
+}
+@keyframes theme-ring { from { opacity:.65; scale:.8; } to { opacity:0; scale:1.2; } }
