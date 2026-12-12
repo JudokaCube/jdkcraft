@@ -1,0 +1,34 @@
+/* Lightweight interaction and theme motion, shared across the sites. */
+.motion-reveal { animation:none !important; }
+.theme-changing body, .theme-changing :is(.tile,.project-card,.dash-hero,.hero-presence,.dragons-hero,.dragon-card,.dragon-tile,.docs-guide,.skye-legal-section,.theme-toggle,.audio-player,.link-card,.link-row,.profile-header,button,input,select) {
+ transition:background-color .38s ease, color .38s ease, border-color .38s ease !important;
+}
+:is(button,.link-row,.tile-launch,.dragon-card,.dragon-tile,.project-card a) { transition:translate .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ :is(.tile-launch,.dragon-card,.dragon-tile,.link-row):hover { translate:0 -3px; }
+ :is(.tile-launch,.link-row):hover .ui-icon { transform:rotate(-6deg); }
+ .ui-icon { transition:transform .25s ease; }
+}
+:is(button,.link-row):active { translate:0 1px; }
+.theme-toggle { transition:background-color .35s ease, border-color .2s ease, scale .2s ease; }
+.theme-toggle:active { scale:.92; }
+.theme-toggle .theme-icon { transition:opacity .3s ease, transform .45s cubic-bezier(.22,1,.36,1); }
+.audio-player .record-art { animation:record-turn 6s linear infinite; animation-play-state:paused; }
+.audio-player.is-collapsed .player-heading > .music-meter { display:inline-flex; }
+.audio-player.is-playing .record-art { animation-play-state:running; }
+.record-art::after { content:""; width:4px; height:4px; border-radius:50%; background:var(--text); position:absolute; top:8px; left:23px; }
+.record-art { position:relative; }
+.music-meter { display:inline-flex; align-items:center; gap:3px; height:18px; margin-right:4px; vertical-align:middle; }
+.music-meter i { width:3px; height:12px; background:currentColor; transform:scaleY(.25); animation:meter-beat .85s ease-in-out infinite alternate; animation-play-state:paused; }
+.music-meter i:nth-child(2) { animation-delay:-.4s; }
+.music-meter i:nth-child(3) { animation-delay:-.65s; }
+.audio-player.is-playing .music-meter i { animation-play-state:running; }
+.audio-player:not(.is-playing) .music-meter i { animation:none; }
+@keyframes record-turn { to { transform:rotate(360deg); } }
+@keyframes meter-beat { to { transform:scaleY(1); } }
+html.page-hidden *, html.page-hidden *::before, html.page-hidden *::after { animation-play-state:paused !important; }
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+ .motion-reveal { opacity:1 !important; translate:none !important; }
+ :is(button,.link-row,.tile-launch,.dragon-card,.dragon-tile):active { translate:none; }
+}

@@ -87,6 +87,16 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(() => { if (loading) loading.style.display = 'none'; })
         .catch(() => { if (loading) loading.textContent = 'Failed to load skin'; });
 
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      const syncMotion = () => {
+        const moving = !document.hidden && !reducedMotion.matches;
+        viewer.autoRotate = moving;
+        if (viewer.animation) viewer.animation.speed = moving ? 0.6 : 0;
+      };
+      syncMotion();
+      reducedMotion.addEventListener('change', syncMotion);
+      document.addEventListener('visibilitychange', syncMotion);
+
       // Resize observer to keep canvas crisp
       window.addEventListener('resize', () => {
         const currentSize = wrap ? Math.min(wrap.clientWidth, wrap.clientHeight || wrap.clientWidth) : 240;
@@ -125,9 +135,14 @@ document.addEventListener('DOMContentLoaded', function () {
     if (motdText) motdText.textContent = '';
   }
 
+  let statusPending = false;
   async function loadServerStatus() {
+    if (document.hidden || statusPending) return;
+    statusPending = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
     try {
-      const res = await fetch(`https://api.mcsrvstat.us/3/${SERVER_ADDRESS}`);
+      const res = await fetch(`https://api.mcsrvstat.us/3/${SERVER_ADDRESS}`, {signal:controller.signal});
       if (!res.ok) throw new Error('bad response');
       const data = await res.json();
 
@@ -162,6 +177,9 @@ document.addEventListener('DOMContentLoaded', function () {
       console.error('Failed to fetch server status:', err);
       showOffline();
       if (statusText) statusText.textContent = 'Unavailable';
+    } finally {
+      clearTimeout(timeout);
+      statusPending = false;
     }
   }
 
